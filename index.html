@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Proctor Shield AI — AI-Powered Online Proctoring</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: var(--dark-bg);
+      color: #fff;
+    }
+
+    .cta-section {
+      padding: 80px 56px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(79, 70, 229, .08), rgba(124, 58, 237, .05));
+      border-top: 1px solid rgba(255, 255, 255, .04);
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .test-card {
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .stars {
+      color: var(--amber);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .quote {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .48);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rev-ava {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .rev-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .75);
+    }
+
+    .rev-role {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="lp-nav">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logo-mark">🛡️</div>
+      <div>
+        <div class="logo-text">Proctor Shield <span style="color:#818cf8">AI</span></div>
+      </div>
+    </div>
+    <div class="lp-nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+    </div>
+    <div class="lp-nav-right">
+      <button class="btn btn-dark-ghost btn-sm" onclick="window.location.href='login.html'">Log In</button>
+      <button class="btn btn-primary btn-sm" onclick="window.location.href='login.html'">Get Started Free</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      AI-Powered · Real-time Detection · Evidence-based
+    </div>
+    <h1 class="hero-h1">
+      The Smartest Way to<br>Run <span class="gradient-text">Honest Exams</span> Online
+    </h1>
+    <p class="hero-sub">
+      AI proctoring that detects cheating in real-time, captures evidence automatically,
+      and delivers an intelligent verdict — so educators can focus on teaching.
+    </p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-xl" onclick="window.location.href='login.html'">🚀 Start Free Trial</button>
+      <button class="btn btn-dark-ghost btn-lg" onclick="window.location.href='login.html'">Watch Demo →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val">98.4%</div>
+        <div class="lbl">Detection accuracy</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">50K+</div>
+        <div class="lbl">Exams proctored</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">&lt;1s</div>
+        <div class="lbl">Violation alert time</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">200+</div>
+        <div class="lbl">Schools trust us</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="lp-section" id="features">
+    <div class="section-label">Core Features</div>
+    <div class="section-title">Everything for secure<br>online examinations</div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-ico" style="background:rgba(99,102,241,.15)">🎯</div>
+        <div class="feat-title">AI Face Detection</div>
+        <div class="feat-desc">Real-time face tracking using face-api.js. Detects absence, multiple faces, and gaze
+          deviation with 98%+ confidence.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico" style="background:rgba(16,185,129,.15)">📸</div>
+        <div class="feat-title">Auto Evidence Capture</div>
+        <div class="feat-desc">Automatic screenshots on every violation with millisecond timestamps. Evidence stored
+          securely with full replay capability.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico" style="background:rgba(245,158,11,.15)">🧠</div>
+        <div class="feat-title">Gemini AI Verdict</div>
+        <div class="feat-desc">After the exam, Google Gemini AI analyzes all violations and returns a cheating
+          probability score with a detailed explanation.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico" style="background:rgba(239,68,68,.15)">🔄</div>
+        <div class="feat-title">Tab Switch Detection</div>
+        <div class="feat-desc">Instantly flags when students leave the exam window. Recorded with exact timestamps and
+          confidence scores.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico" style="background:rgba(124,58,237,.15)">🎙️</div>
+        <div class="feat-title">Audio Monitoring</div>
+        <div class="feat-desc">Microphone activity analysis detects suspicious background conversations or external
+          assistance during exams.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico" style="background:rgba(6,182,212,.15)">▶️</div>
+        <div class="feat-title">CCTV Evidence Replay</div>
+        <div class="feat-desc">Timeline replay with millisecond tracking. Teachers can review any moment of suspicious
+          activity with full context.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="lp-section" id="how">
+    <div class="section-label">How It Works</div>
+    <div class="section-title">Simple for teachers,<br>transparent for students</div>
+    <div class="feat-grid" style="margin-top:40px">
+      <div class="feat-card" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:12px">1️⃣</div>
+        <div class="feat-title">Create & Assign</div>
+        <div class="feat-desc">Teachers create exams with multiple question types, set timer, and enable AI proctoring
+          in seconds.</div>
+      </div>
+      <div class="feat-card" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:12px">2️⃣</div>
+        <div class="feat-title">Students Take Exam</div>
+        <div class="feat-desc">Students accept consent, camera access is verified, and AI monitoring begins
+          automatically.</div>
+      </div>
+      <div class="feat-card" style="text-align:center">
+        <div style="font-size:36px;margin-bottom:12px">3️⃣</div>
+        <div class="feat-title">AI Delivers Verdict</div>
+        <div class="feat-desc">After submission, Gemini AI analyzes all violations and delivers a final cheating
+          probability report.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="lp-section" id="testimonials">
+    <div class="section-label">Testimonials</div>
+    <div class="section-title">Trusted by educators</div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"Proctor Shield completely changed how we run online exams. The AI verdict system saved our
+          department hours of manual review."</div>
+        <div class="reviewer">
+          <div class="rev-ava" style="background:#4f46e5">MR</div>
+          <div>
+            <div class="rev-name">Dr. Maria Reyes</div>
+            <div class="rev-role">Dean, University of Cebu</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote">"The evidence replay system is incredible. When students dispute their grades, we can show
+          them exactly what happened, second by second."</div>
+        <div class="reviewer">
+          <div class="rev-ava" style="background:#7c3aed">JT</div>
+          <div>
+            <div class="rev-name">Prof. James Torres</div>
+            <div class="rev-role">IT Department, PLM</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★☆</div>
+        <div class="quote">"Setup was smooth, students adapted quickly, and the violation breakdown gives me confidence
+          that our exams are fair and credible."</div>
+        <div class="reviewer">
+          <div class="rev-ava" style="background:#06b6d4">AL</div>
+          <div>
+            <div class="rev-name">Ana Lim</div>
+            <div class="rev-role">CS Instructor, DLSU</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PREVIEW -->
+  <section class="lp-section" id="pricing">
+    <div class="section-label">Pricing</div>
+    <div class="section-title">Simple, transparent pricing</div>
+    <div style="display:flex;gap:16px;margin-top:40px;max-width:640px">
+      <div class="feat-card" style="flex:1">
+        <div
+          style="font-size:12px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">
+          Free</div>
+        <div style="font-size:38px;font-weight:800;color:#fff;font-family:'Syne',sans-serif">₱0<span
+            style="font-size:14px;color:rgba(255,255,255,.3);font-weight:400"> / forever</span></div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35);margin:10px 0 16px;line-height:1.6">For individual
+          teachers trying out the platform.</div>
+        <button class="btn btn-dark-ghost btn-block" onclick="window.location.href='login.html'">Get Started
+          Free</button>
+      </div>
+      <div class="feat-card" style="flex:1;background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.3)">
+        <div
+          style="font-size:12px;font-weight:700;color:#818cf8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">
+          Premium Yearly</div>
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <div style="font-size:38px;font-weight:800;color:#fff;font-family:'Syne',sans-serif">₱1,999<span
+              style="font-size:14px;color:rgba(255,255,255,.3);font-weight:400"> / yr</span></div>
+          <span class="badge-dark-red" style="padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800">Save
+            40%</span>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35);margin:10px 0 16px;line-height:1.6">Full AI analysis,
+          evidence replay, unlimited exams.</div>
+        <button class="btn btn-primary btn-block" onclick="window.location.href='login.html'">Upgrade to Premium
+          →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-title" style="margin:0 auto 16px;max-width:500px">Ready to make your exams cheat-proof?</div>
+    <p style="color:rgba(255,255,255,.38);font-size:15px;margin-bottom:32px">Join 200+ schools already using Proctor
+      Shield AI.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-xl" onclick="window.location.href='login.html'">🎓 Start as Student</button>
+      <button class="btn btn-dark-ghost btn-lg" onclick="window.location.href='login.html'">👩‍🏫 Start as
+        Teacher</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <p>© 2025 Proctor Shield AI · Built for the modern classroom</p>
+    <p style="display:flex;gap:20px">
+      <a href="#" style="color:rgba(255,255,255,.2);font-size:12px">Privacy Policy</a>
+      <a href="#" style="color:rgba(255,255,255,.2);font-size:12px">Terms of Service</a>
+      <a href="admin-login.html" style="color:rgba(255,255,255,.08);font-size:10px">System</a>
+    </p>
+  </footer>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

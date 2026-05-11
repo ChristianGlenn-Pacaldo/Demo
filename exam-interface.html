@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exam Interface — Proctor Shield AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="exam" class="bg-surface">
+
+  <!-- EXAM TOPBAR -->
+  <div class="exam-topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo-mark" style="width:30px;height:30px;font-size:14px">🛡️</div>
+      <div style="font-weight:700;font-size:14px;color:var(--ink);font-family:'Syne',sans-serif">CS101 Midterm Exam
+      </div>
+    </div>
+
+    <div style="margin:0 auto;display:flex;align-items:center;gap:20px;flex:1;max-width:500px">
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span id="answered-count" style="font-size:10px;font-weight:700;color:var(--muted)">14 / 50 answered</span>
+          <span style="font-size:10px;font-weight:700;color:var(--muted)">28% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div id="exam-progress" class="progress-fill" style="width:28%;background:var(--indigo)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="exam-timer-display">
+        <span style="font-size:14px">⏱️</span>
+        <span id="exam-timer">01:24:55</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="submit-exam-btn">Submit Exam</button>
+    </div>
+  </div>
+
+  <div class="exam-layout">
+    <!-- LEFT: PROCTORING MONITOR -->
+    <aside class="exam-sidebar">
+      <div class="section-label" style="margin-bottom:12px">AI PROCTORING MONITOR</div>
+
+      <div class="webcam-box">
+        <div class="face-box"></div>
+        <div class="cam-label" id="cam-label">✓ Face Detected</div>
+        <!-- Simulated scan line -->
+        <div
+          style="position:absolute;top:0;left:0;width:100%;height:2px;background:rgba(0,255,136,.3);box-shadow:0 0 10px #00ff88;animation:scan 3s linear infinite">
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="monitor-row"><span class="lbl">Face Status</span><span class="val val-green"
+            id="face-status">Detected</span></div>
+        <div class="monitor-row"><span class="lbl">Eye Gaze</span><span class="val val-green">Focused</span></div>
+        <div class="monitor-row"><span class="lbl">Noise Level</span><span class="val">Low</span></div>
+        <div class="monitor-row"><span class="lbl">Device Detection</span><span class="val val-green">None</span></div>
+      </div>
+
+      <div style="margin-top:24px">
+        <div class="section-label" style="margin-bottom:12px">VIOLATION LOG</div>
+        <div id="violation-log" style="display:flex;flex-direction:column;gap:8px">
+          <!-- Violations will appear here -->
+        </div>
+      </div>
+
+      <div style="margin-top:auto;padding-top:20px">
+        <button class="btn btn-ghost btn-sm btn-block" id="fullscreen-btn">🖥️ Toggle Fullscreen</button>
+        <p style="font-size:10px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5">
+          Warning: Leaving this tab or exiting fullscreen will be logged as a violation.
+        </p>
+      </div>
+    </aside>
+
+    <!-- CENTER: QUESTIONS -->
+    <main class="exam-main">
+      <div class="page-enter">
+        <div class="q-num" id="q-number">Question 15 of 50</div>
+        <h2 class="q-text">Which of the following sorting algorithms has the best average-case time complexity?</h2>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="q-option" onclick="this.classList.toggle('selected')">
+            <div class="q-opt-letter">A</div>
+            <div class="q-opt-text">Bubble Sort</div>
+          </div>
+          <div class="q-option selected">
+            <div class="q-opt-letter">B</div>
+            <div class="q-opt-text">Quick Sort</div>
+          </div>
+          <div class="q-option">
+            <div class="q-opt-letter">C</div>
+            <div class="q-opt-text">Selection Sort</div>
+          </div>
+          <div class="q-option">
+            <div class="q-opt-letter">D</div>
+            <div class="q-opt-text">Insertion Sort</div>
+          </div>
+        </div>
+
+        <div
+          style="display:flex;justify-content:space-between;margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+          <button class="btn btn-secondary" id="prev-btn">← Previous</button>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-ghost" id="flag-btn">🚩 Flag for Review</button>
+            <button class="btn btn-primary" id="next-btn">Save & Next →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT: NAVIGATION -->
+    <aside
+      style="width:280px;background:var(--surface);border-left:1px solid var(--border);padding:20px;overflow-y:auto">
+      <div class="section-label" style="margin-bottom:16px">QUESTION NAVIGATOR</div>
+      <div class="q-nav-grid">
+        <!-- 1-50 Question buttons -->
+        <script>
+          for (let i = 1; i <= 50; i++) {
+            let cls = 'q-nav-btn';
+            if (i < 15) cls += ' answered';
+            if (i === 15) cls += ' current';
+            if (i === 22) cls += ' flagged';
+            document.write(`<button class="${cls}">${i}</button>`);
+          }
+        </script>
+      </div>
+
+      <div style="margin-top:30px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)">
+          <div style="width:12px;height:12px;background:var(--indigo);border-radius:3px"></div> Answered
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)">
+          <div
+            style="width:12px;height:12px;background:var(--surface2);border:1px solid var(--border);border-radius:3px">
+          </div> Unanswered
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)">
+          <div style="width:12px;height:12px;background:#fffbeb;border:1px solid var(--amber);border-radius:3px"></div>
+          Flagged
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SUBMIT MODAL -->
+  <div id="submit-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">Finish Examination?</div><button class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--ink2);line-height:1.6">
+          You are about to submit your exam. You have <strong>36 unanswered questions</strong> and <strong>1 flagged
+            question</strong>.
+          Once submitted, you cannot change your answers.
+        </p>
+        <div
+          style="margin-top:20px;padding:16px;background:rgba(99,102,241,.05);border-radius:var(--radius);border:1px solid rgba(99,102,241,.1)">
+          <div style="font-size:12px;font-weight:700;color:var(--indigo);margin-bottom:4px">AI MONITORING SUMMARY</div>
+          <div style="font-size:11px;color:var(--muted)">AI detected 2 minor alerts during your session. Gemini AI will
+            provide a final verdict after submission.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="Modal.close('submit-modal')">Review Answers</button>
+        <button class="btn btn-primary" id="confirm-submit-btn">Yes, Submit Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes scan {
+      0% {
+        top: 0;
+      }
+
+      50% {
+        top: 100%;
+      }
+
+      100% {
+        top: 0;
+      }
+    }
+  </style>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

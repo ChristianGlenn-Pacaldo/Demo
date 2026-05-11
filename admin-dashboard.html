@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard — Proctor Shield AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="admin-dashboard">
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark" style="background:linear-gradient(135deg,#ef4444,#f43f5e)">🔒</div>
+        <div>
+          <div class="logo-text">Proctor Shield</div>
+          <div class="logo-sub">Admin Panel</div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <button class="nav-item active" data-page="admin-dashboard.html"><span class="ico">📊</span> Dashboard</button>
+        <button class="nav-item"><span class="ico">👥</span> Users <span class="nav-badge">248</span></button>
+        <button class="nav-item"><span class="ico">📝</span> All Exams</button>
+        <div class="nav-section">System</div>
+        <button class="nav-item"><span class="ico">🧠</span> AI Logs</button>
+        <button class="nav-item"><span class="ico">📈</span> Analytics</button>
+        <button class="nav-item"><span class="ico">⚙️</span> Settings</button>
+        <button class="nav-item" data-action="logout"><span class="ico">🚪</span> Log Out</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="user-avatar" data-user-avatar style="background:linear-gradient(135deg,#ef4444,#f43f5e)">AD</div>
+          <div>
+            <div class="user-name" data-user-name>Admin</div>
+            <div class="user-role" data-user-role>Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <div class="topbar">
+        <button class="hamburger"><span></span><span></span><span></span></button>
+        <div>
+          <div class="topbar-title">System Administration</div>
+          <div class="topbar-sub">Platform overview and user management</div>
+        </div>
+        <div class="topbar-right">
+          <button class="toggle dark-toggle" data-setting="Dark Mode"></button>
+        </div>
+      </div>
+
+      <div class="page-content page-enter">
+        <!-- Stats -->
+        <div class="grid-4" style="margin-bottom:24px">
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(99,102,241,.1)">👥</div>
+              <span class="stat-change change-up">+12</span>
+            </div>
+            <div class="stat-value" data-count="248">0</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(16,185,129,.1)">📝</div>
+            </div>
+            <div class="stat-value" data-count="89">0</div>
+            <div class="stat-label">Total Exams</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(239,68,68,.1)">🔴</div>
+              <span class="stat-change change-down">+18</span>
+            </div>
+            <div class="stat-value" data-count="156">0</div>
+            <div class="stat-label">Violations Logged</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(124,58,237,.1)">🧠</div>
+            </div>
+            <div class="stat-value" data-count="42">0</div>
+            <div class="stat-label">AI Verdicts Today</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px">
+          <!-- Platform Stats -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📈 Platform Analytics</div>
+            </div>
+            <div class="card-body">
+              <div class="bar-chart-row">
+                <div class="bar-label">Students</div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:78%;background:var(--indigo)"></div>
+                </div>
+                <div class="bar-val">194</div>
+              </div>
+              <div class="bar-chart-row">
+                <div class="bar-label">Teachers</div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:20%;background:var(--violet)"></div>
+                </div>
+                <div class="bar-val">51</div>
+              </div>
+              <div class="bar-chart-row">
+                <div class="bar-label">Admins</div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:2%;background:var(--rose)"></div>
+                </div>
+                <div class="bar-val">3</div>
+              </div>
+              <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border)">
+                <div class="bar-chart-row">
+                  <div class="bar-label">Exams This Week</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:45%;background:var(--emerald)"></div>
+                  </div>
+                  <div class="bar-val">34</div>
+                </div>
+                <div class="bar-chart-row">
+                  <div class="bar-label">AI Flags</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:18%;background:var(--red)"></div>
+                  </div>
+                  <div class="bar-val">14</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🕐 Recent Activity</div>
+            </div>
+            <div class="card-body">
+              <div class="alert alert-danger" style="margin-bottom:8px"><span class="alert-icon">🚨</span>
+                <div>
+                  <div class="alert-title">High-risk violation detected</div>
+                  <div class="alert-sub">Ethan Reyes · Phone detected · 2 min ago</div>
+                </div>
+              </div>
+              <div class="alert alert-info" style="margin-bottom:8px"><span class="alert-icon">👤</span>
+                <div>
+                  <div class="alert-title">New teacher registered</div>
+                  <div class="alert-sub">Prof. Ana Lim · ana@demo.com · 15 min ago</div>
+                </div>
+              </div>
+              <div class="alert alert-success" style="margin-bottom:8px"><span class="alert-icon">✅</span>
+                <div>
+                  <div class="alert-title">Exam completed</div>
+                  <div class="alert-sub">CS101 Midterm · 45 students · 1 hour ago</div>
+                </div>
+              </div>
+              <div class="alert alert-warn"><span class="alert-icon">⚠️</span>
+                <div>
+                  <div class="alert-title">System storage at 78%</div>
+                  <div class="alert-sub">Consider archiving old evidence files</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👥 User Management</div>
+            <span class="badge badge-purple">248 total</span>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">Juan Dela Cruz</td>
+                  <td>student@demo.com</td>
+                  <td><span class="rtag rtag-student">Student</span></td>
+                  <td><span class="rtag rtag-active">Active</span></td>
+                  <td>Mar 15, 2025</td>
+                  <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-action="edit-user"
+                      data-name="Juan Dela Cruz">Edit</button><button class="btn btn-sm"
+                      style="background:rgba(239,68,68,.1);color:var(--red);border:none"
+                      data-action="suspend-user">Suspend</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">Sir Ramos</td>
+                  <td>teacher@demo.com</td>
+                  <td><span class="rtag rtag-teacher">Teacher</span></td>
+                  <td><span class="rtag rtag-active">Active</span></td>
+                  <td>Feb 8, 2025</td>
+                  <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-action="edit-user"
+                      data-name="Sir Ramos">Edit</button><button class="btn btn-sm"
+                      style="background:rgba(239,68,68,.1);color:var(--red);border:none"
+                      data-action="suspend-user">Suspend</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">Maria Santos</td>
+                  <td>maria@demo.com</td>
+                  <td><span class="rtag rtag-student">Student</span></td>
+                  <td><span class="rtag rtag-active">Active</span></td>
+                  <td>Apr 2, 2025</td>
+                  <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-action="edit-user"
+                      data-name="Maria Santos">Edit</button><button class="btn btn-sm"
+                      style="background:rgba(239,68,68,.1);color:var(--red);border:none"
+                      data-action="suspend-user">Suspend</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">Ethan Reyes</td>
+                  <td>ethan@demo.com</td>
+                  <td><span class="rtag rtag-student">Student</span></td>
+                  <td><span class="rtag rtag-suspended">Suspended</span></td>
+                  <td>Jan 20, 2025</td>
+                  <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-action="edit-user"
+                      data-name="Ethan Reyes">Edit</button><button class="btn btn-sm"
+                      style="background:rgba(16,185,129,.1);color:var(--emerald);border:none">Restore</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div id="edit-user-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">Edit User: <span id="edit-user-name">User</span></div><button
+          class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label class="form-label">Role</label><select class="form-input">
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Admin</option>
+          </select></div>
+        <div class="form-group"><label class="form-label">Status</label><select class="form-input">
+            <option>Active</option>
+            <option>Suspended</option>
+          </select></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-ghost"
+          onclick="Modal.close('edit-user-modal')">Cancel</button><button class="btn btn-primary"
+          onclick="Toast.success('User updated');Modal.close('edit-user-modal')">Save Changes</button></div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>

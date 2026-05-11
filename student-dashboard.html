@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Dashboard — Proctor Shield AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="student-dashboard">
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">🛡️</div>
+        <div>
+          <div class="logo-text">Proctor Shield</div>
+          <div class="logo-sub">Student Portal</div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <button class="nav-item active" data-page="student-dashboard.html"><span class="ico">📊</span>
+          Dashboard</button>
+        <button class="nav-item"><span class="ico">📝</span> My Exams</button>
+        <button class="nav-item"><span class="ico">📈</span> Results</button>
+        <button class="nav-item"><span class="ico">📄</span> AI Reports</button>
+        <div class="nav-section">Account</div>
+        <button class="nav-item"><span class="ico">⚙️</span> Settings</button>
+        <button class="nav-item" data-action="logout"><span class="ico">🚪</span> Log Out</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="user-avatar" data-user-avatar>JD</div>
+          <div>
+            <div class="user-name" data-user-name>Student</div>
+            <div class="user-role" data-user-role>Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <div class="topbar">
+        <button class="hamburger"><span></span><span></span><span></span></button>
+        <div>
+          <div class="topbar-title">Dashboard</div>
+          <div class="topbar-sub">Welcome back, <span data-user-name>Student</span></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary btn-sm" data-action="take-exam" data-exam="CS101 Midterm">📝 Take Exam</button>
+        </div>
+      </div>
+
+      <div class="page-content page-enter">
+        <!-- Stats -->
+        <div class="grid-4" style="margin-bottom:24px">
+          <div class="stat-card">
+            <div class="flex items-center justify-between"
+              style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(99,102,241,.1)">📝</div>
+              <span class="stat-change change-up">+2</span>
+            </div>
+            <div class="stat-value" data-count="5">0</div>
+            <div class="stat-label">Upcoming Exams</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(16,185,129,.1)">✅</div>
+              <span class="stat-change change-up">+3</span>
+            </div>
+            <div class="stat-value" data-count="12">0</div>
+            <div class="stat-label">Completed Exams</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(245,158,11,.1)">📊</div>
+            </div>
+            <div class="stat-value" data-count="87" data-suffix="%">0</div>
+            <div class="stat-label">Average Score</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div class="stat-icon" style="background:rgba(16,185,129,.1)">🛡️</div>
+            </div>
+            <div class="stat-value" data-count="96" data-suffix="%">0</div>
+            <div class="stat-label">Trust Score</div>
+          </div>
+        </div>
+
+        <!-- Upcoming Exams -->
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header">
+            <div class="card-title">📝 Upcoming Exams</div>
+            <span class="badge badge-blue">5 pending</span>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Duration</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">CS101 Midterm</td>
+                  <td>Intro to Computing</td>
+                  <td>May 12, 2025 · 2:00 PM</td>
+                  <td>90 min</td>
+                  <td><button class="btn btn-primary btn-sm" data-action="take-exam" data-exam="CS101 Midterm">Take
+                      Exam</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">MATH201 Quiz 3</td>
+                  <td>Calculus II</td>
+                  <td>May 14, 2025 · 10:00 AM</td>
+                  <td>45 min</td>
+                  <td><button class="btn btn-secondary btn-sm" disabled>Not Yet</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">ENG102 Finals</td>
+                  <td>Technical Writing</td>
+                  <td>May 18, 2025 · 1:00 PM</td>
+                  <td>120 min</td>
+                  <td><button class="btn btn-secondary btn-sm" disabled>Not Yet</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Results -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 Recent Results</div>
+            <span class="card-action">View All →</span>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  <th>Score</th>
+                  <th>AI Verdict</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">CS101 Quiz 2</td>
+                  <td><strong>92%</strong></td>
+                  <td><span class="verdict verdict-clean">✓ Clean</span></td>
+                  <td>May 5, 2025</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">MATH201 Quiz 2</td>
+                  <td><strong>78%</strong></td>
+                  <td><span class="verdict verdict-suspicious">⚠ Suspicious</span></td>
+                  <td>May 2, 2025</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--ink)">ENG102 Midterm</td>
+                  <td><strong>88%</strong></td>
+                  <td><span class="verdict verdict-clean">✓ Clean</span></td>
+                  <td>Apr 28, 2025</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
